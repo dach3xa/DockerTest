@@ -1,7 +1,20 @@
 version: "3.9"
 
 services:
-  postgres:
+  app:
+    build: 
+      context: ./DockerTest
+    container_name: dachisdocker
+    image: kirvalidzedachi540/docker-test:latest
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development  
+      ASPNETCORE_HTTP_PORTS: 80         
+    depends_on:
+      - db
+    ports:
+      - "8080:80"
+
+  db:
     image: postgres:15
     container_name: my_postgres
     restart: always
@@ -9,23 +22,10 @@ services:
       POSTGRES_USER: myuser
       POSTGRES_PASSWORD: mypass
       POSTGRES_DB: mydb
+    volumes:
+      - pg_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
-  web:
-    build:
-      context: ./DockerTest      
-      dockerfile: Dockerfile     
-    container_name: my_web
-    depends_on:
-      - postgres
-    environment:
-      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=mydb;Username=myuser;Password=mypass"
-      ASPNETCORE_URLS: http://+:5000
-    ports:
-      - "5000:5000" 
 
 volumes:
-  pgdata:
+  pg_data:

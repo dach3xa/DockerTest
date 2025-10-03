@@ -24,4 +24,10 @@
     <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="8.1.4" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="..\.dockerignore">
+      <DependentUpon>Dockerfile</DependentUpon>
+    </None>
+  </ItemGroup>
+
 </Project>

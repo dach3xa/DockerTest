@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace  DockerTest.Configurations
+namespace DockerTest.Configurations
 {
     public class AccountConfiguration : IEntityTypeConfiguration<Account>
     {

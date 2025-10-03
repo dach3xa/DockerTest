@@ -1,3 +1,4 @@
+using DockerTest.Behaviors;
 using DockerTest.Application.Mappings;
 using DockerTest.Context;
 using DockerTest.Features.Commands;
@@ -15,22 +16,23 @@ builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseNpgsql
 
 builder.Services.Configure<ConnectionStrings>(builder.Configuration.GetSection(nameof(ConnectionStrings)));
 
-builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CreateAccountCommand).Assembly));
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(typeof(CreateAccountCommand).Assembly);
+    cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+});
 
 builder.Services.RegisterMaps();
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+app.UseSwagger();
+app.UseSwaggerUI();
 
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     var cs = builder.Configuration.GetConnectionString("DefaultConnection");
-    Console.WriteLine("Connection string in use: " + cs);
+    Console.WriteLine(cs);
     db.Database.Migrate();
 }
 
